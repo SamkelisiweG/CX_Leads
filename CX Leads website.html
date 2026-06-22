@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CX Leads — Build. Publish. Convert.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:    #6f29b1;
+      --purple-dk: #5a1f92;
+      --purple-lt: #f9f2fd;
+      --lime:      #e3f89d;
+      --mauve:     #cbbfd2;
+      --rust:      #76390C;
+      --white:     #ffffff;
+      --ink:       #1a0a2e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--purple-lt);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 2.5rem;
+      background: rgba(249, 242, 253, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--mauve);
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Text', serif;
+      font-size: 1.35rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo span { color: var(--purple); }
+
+    .nav-cta {
+      background: var(--purple);
+      color: var(--white);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.55rem 1.35rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--purple-dk); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 9rem 2.5rem 5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-headline {
+      font-family: 'DM Serif Text', serif;
+      font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.75rem;
+      color: var(--ink);
+    }
+
+    .hero-headline .pop {
+      position: relative;
+      display: inline;
+      color: var(--purple);
+    }
+
+    /* Lime underline — the signature element */
+    .hero-headline .pop::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      bottom: -4px;
+      height: 7px;
+      background: var(--lime);
+      z-index: -1;
+      border-radius: 2px;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: #4a3660;
+      max-width: 530px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      color: var(--white);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.9rem 2.1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--purple-dk);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      color: var(--purple);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.9rem 2.1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1.5px solid var(--mauve);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--purple);
+      background: rgba(111, 41, 177, 0.05);
+    }
+
+    /* ── SHARED SECTION ── */
+    section { padding: 6rem 2.5rem; }
+
+    .section-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Text', serif;
+      font-size: clamp(1.9rem, 3.8vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 1.25rem;
+      color: var(--ink);
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      color: #4a3660;
+      max-width: 540px;
+      line-height: 1.8;
+    }
+
+    /* ── WHAT WE DO ── */
+    #what {
+      background: var(--white);
+      border-top: 1px solid var(--mauve);
+      border-bottom: 1px solid var(--mauve);
+    }
+
+    .what-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3.5rem;
+      align-items: start;
+    }
+
+    .what-copy { max-width: 420px; }
+
+    .what-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+
+    .stat-block {
+      background: var(--purple-lt);
+      border: 1px solid var(--mauve);
+      border-radius: 12px;
+      padding: 1.5rem 1.25rem;
+    }
+
+    .stat-number {
+      font-family: 'DM Serif Text', serif;
+      font-size: 2.6rem;
+      color: var(--purple);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: #4a3660;
+      line-height: 1.5;
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      background: var(--purple-lt);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--mauve);
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: var(--purple);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(111, 41, 177, 0.1);
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--rust);
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .service-title {
+      font-family: 'DM Serif Text', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .service-desc {
+      font-size: 0.9rem;
+      color: #4a3660;
+      line-height: 1.75;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--white);
+      border-top: 1px solid var(--mauve);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+
+    .contact-detail {
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-detail-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mauve);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-detail-value {
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4a3660;
+    }
+
+    input, select, textarea {
+      background: var(--purple-lt);
+      border: 1px solid var(--mauve);
+      border-radius: 8px;
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--mauve); }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--purple);
+    }
+
+    select { appearance: none; cursor: pointer; }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    .btn-submit {
+      background: var(--purple);
+      color: var(--white);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.9rem 2.1rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      align-self: flex-start;
+    }
+
+    .btn-submit:hover {
+      background: var(--purple-dk);
+      transform: translateY(-1px);
+    }
+
+    .form-success {
+      display: none;
+      background: rgba(111, 41, 177, 0.06);
+      border: 1px solid var(--mauve);
+      border-left: 4px solid var(--purple);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--purple);
+      color: rgba(249, 242, 253, 0.7);
+      padding: 2rem 2.5rem;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    footer a {
+      color: var(--lime);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.25rem; }
+      section { padding: 4rem 1.25rem; }
+      #hero { padding: 7.5rem 1.25rem 4rem; }
+      .what-layout,
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-ghost { text-align: center; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">CX <span>Leads</span></a>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">Digital growth for ambitious businesses</p>
+    <h1 class="hero-headline">
+      Your brand, online —<br>
+      built to get you <span class="pop">more leads</span>.
+    </h1>
+    <p class="hero-sub">
+      CX Leads handles everything from brand setup and website creation to content and lead capture — so you can focus on closing, not building.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start a project</a>
+      <a href="#services" class="btn-ghost">See what we do</a>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section id="what">
+    <div class="section-inner">
+      <div class="what-layout">
+        <div class="what-copy">
+          <p class="section-label reveal">What we do</p>
+          <h2 class="section-title reveal">We turn ideas into working online businesses.</h2>
+          <p class="section-body reveal">
+            CX Leads is a done-for-you digital partner. We build your brand from the ground up — logo, colours, website, content, and the systems that convert visitors into real enquiries.
+          </p>
+        </div>
+        <div class="what-stats">
+          <div class="stat-block reveal">
+            <div class="stat-number">4×</div>
+            <div class="stat-label">faster to launch than hiring in-house</div>
+          </div>
+          <div class="stat-block reveal">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">mobile-first, SEO-ready on day one</div>
+          </div>
+          <div class="stat-block reveal">
+            <div class="stat-number">End‑to‑end</div>
+            <div class="stat-label">brand, web, content &amp; lead capture — one team</div>
+          </div>
+          <div class="stat-block reveal">
+            <div class="stat-number">No fluff</div>
+            <div class="stat-label">every deliverable tied to an outcome</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <p class="section-label reveal">Services</p>
+      <h2 class="section-title reveal">Four services. One clear goal: growth.</h2>
+      <div class="services-grid">
+
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3 class="service-title">Brand Setup</h3>
+          <p class="service-desc">Logo, colour palette, typography, and brand guidelines — everything you need to show up consistently, everywhere.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 class="service-title">Website Creation</h3>
+          <p class="service-desc">Professional, mobile-friendly websites built for speed, clarity, and conversion — live in days, not months.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <h3 class="service-title">Content Creation</h3>
+          <p class="service-desc">Copy, social posts, and visual assets crafted to speak to your audience and drive meaningful engagement.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12 19.79 19.79 0 0 1 1.07 3.38 2 2 0 0 1 3.04 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 5.83 5.83l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16v.92z"/></svg>
+          </div>
+          <h3 class="service-title">Lead Capture</h3>
+          <p class="service-desc">Smart forms, enquiry flows, and CRM integrations that turn website visits into qualified leads you can act on.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <p class="section-label reveal">Get in touch</p>
+      <h2 class="section-title reveal">Ready to build something<br>that actually converts?</h2>
+      <div class="contact-grid">
+
+        <div class="reveal">
+          <p class="section-body" style="margin-bottom:2.5rem;">
+            Tell us about your business and what you're looking to achieve. We'll get back to you within one business day.
+          </p>
+          <div class="contact-detail">
+            <span class="contact-detail-label">Email</span>
+            <span class="contact-detail-value">hello@cxleads.co.za</span>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-label">Based in</span>
+            <span class="contact-detail-value">South Africa · Remote-first</span>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-label">Response time</span>
+            <span class="contact-detail-value">Within 1 business day</span>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <form id="enquiry-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" placeholder="jane@business.co.za" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="business">Business name</label>
+              <input type="text" id="business" name="business" placeholder="Your Business (Pty) Ltd" />
+            </div>
+            <div class="form-group">
+              <label for="service">I'm interested in</label>
+              <select id="service" name="service">
+                <option value="">Select a service…</option>
+                <option>Brand Setup</option>
+                <option>Website Creation</option>
+                <option>Content Creation</option>
+                <option>Lead Capture</option>
+                <option>Full package</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Tell us about your project</label>
+              <textarea id="message" name="message" placeholder="What are you looking to build, and what's the goal?"></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Send enquiry</button>
+          </form>
+          <div class="form-success" id="form-success">
+            ✓ &nbsp;Thanks for reaching out. We'll be in touch within one business day.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 CX Leads · <a href="mailto:hello@cxleads.co.za">hello@cxleads.co.za</a> · Built to convert.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const form = document.getElementById('enquiry-form');
+    const success = document.getElementById('form-success');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      form.name.style.borderColor = !name ? '#6f29b1' : '';
+      form.email.style.borderColor = !email ? '#6f29b1' : '';
+      if (!name || !email) return;
+      form.style.display = 'none';
+      success.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
